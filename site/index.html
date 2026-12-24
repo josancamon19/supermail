@@ -14,6 +14,7 @@
   <header>
     <h1>Supermail</h1>
     <p>A keyboard-first Gmail client for Mac.</p>
+    <a class="jump" href="#benchmarks">Compare with Superhuman <span aria-hidden="true">↓</span></a>
   </header>
   <main>
     <div class="intro"><span>Try the sample inbox</span><button id="reset">Reset demo</button></div>
@@ -46,6 +47,51 @@
       </div>
     </section>
     <div class="feedback" role="status"><span id="status">Fictional messages only. Changes stay in this tab.</span><button id="undo" hidden>Undo</button></div>
+
+    <section id="benchmarks" aria-labelledby="comparison-title" tabindex="-1">
+      <h2 id="comparison-title">Supermail vs. Superhuman</h2>
+      <p class="machine">Apple M1 Max · macOS 15.7.3 · December 2026</p>
+      <div class="charts">
+        <section class="metric">
+          <h3>App size on disk</h3>
+          <div class="series">
+            <span>Supermail</span> <strong>8.8 MiB</strong>
+            <svg aria-hidden="true" viewBox="0 0 309.535 1" preserveAspectRatio="none"><rect width="8.812" height="1"/></svg>
+          </div>
+          <div class="series">
+            <span>Superhuman</span> <strong>309.5 MiB</strong>
+            <svg aria-hidden="true" viewBox="0 0 309.535 1" preserveAspectRatio="none"><rect width="309.535" height="1"/></svg>
+          </div>
+          <p>Supermail used 97% less disk space. It uses the WebKit engine included with macOS. Superhuman bundles Electron. Both sizes exclude mailbox data.</p>
+        </section>
+        <section class="metric">
+          <h3>Time to macOS launch signal</h3>
+          <div class="series">
+            <span>Supermail</span> <strong>152 ms</strong>
+            <svg aria-hidden="true" viewBox="0 0 286.29 1" preserveAspectRatio="none"><rect width="152.13" height="1"/></svg>
+          </div>
+          <div class="series">
+            <span>Superhuman</span> <strong>286 ms</strong>
+            <svg aria-hidden="true" viewBox="0 0 286.29 1" preserveAspectRatio="none"><rect width="286.29" height="1"/></svg>
+          </div>
+          <p>We measured the 50th percentile of 10 signed-out launches per app after one warm-up each. The launch signal can arrive before a window appears.</p>
+        </section>
+      </div>
+      <p class="methods">
+        Supermail 0.1.0 and Superhuman 1045.0.13 have different feature sets.
+        <a href="https://github.com/josancamon19/supermail/blob/main/docs/performance.md#mac-comparison">Method and raw results <span aria-hidden="true">↗</span></a>
+      </p>
+      <details>
+        <summary>Inbox timings for Supermail only</summary>
+        <p>We haven’t timed these actions in Superhuman. In five Supermail runs with 16 sample conversations, we measured the time from input to layout. The ranges show each run’s 95th percentile and exclude network and screen refresh time.</p>
+        <dl class="timings">
+          <div><dt>Move cursor</dt><dd>1 ms</dd></div>
+          <div><dt>Open or close</dt><dd>5–6 ms</dd></div>
+          <div><dt>Archive or undo</dt><dd>7–8 ms</dd></div>
+          <div><dt>Local search</dt><dd>2–3 ms</dd></div>
+        </dl>
+      </details>
+    </section>
   </main>
   <footer><a href="https://github.com/josancamon19/supermail">Source on GitHub</a> <span>·</span> <a href="https://github.com/josancamon19/supermail/blob/main/LICENSE">MIT license</a> <span>·</span> <a href="/assets/Inter-LICENSE.txt">Inter license</a></footer>
 </body>

@@ -1,6 +1,42 @@
 # How Supermail keeps the inbox responsive
 
-Superhuman describes a [100 ms interaction target](https://blog.superhuman.com/superhuman-is-built-for-speed/). The useful measurement here is how quickly a cached action becomes visible to the user. Sync completion, message delivery and startup are separate measurements. The local tests are below that target for the measured actions. They do not establish a head-to-head latency win over Superhuman.
+We measured both Mac apps on disk and at launch. We measured inbox actions in Supermail alone. We haven't tested how quickly the two apps open, search or archive the same mail.
+
+## Mac comparison
+
+[View the charts](https://getsupermail.web.app/#benchmarks) · [All 20 timed launches](benchmarks/signed-out-mac.json) · [Five Supermail inbox tests](benchmarks/supermail-smoke.txt)
+
+On December 23, 2026 (Pacific time), we tested two Apple Silicon builds on the same M1 Max running macOS 15.7.3. We built [Supermail 0.1.0 from the public source](https://github.com/josancamon19/supermail/tree/1436005ff1307953be7c03ad7e83cbfcedd05391) in release mode with an ad hoc signature. We used the notarized Apple Silicon build from [Superhuman Mail's download page](https://superhuman.com/mail/download).
+
+| Measurement | Supermail 0.1.0 | Superhuman 1045.0.13 |
+| --- | ---: | ---: |
+| App bundle on disk | 8.812 MiB | 309.535 MiB |
+| Process start to macOS launch signal, p50 | 152.13 ms | 286.29 ms |
+| Fastest to slowest timed launch | 131.24–171.71 ms | 280.58–316.03 ms |
+
+**Disk usage.** We ran `du -sk` on each complete `.app` bundle on the same volume and divided by 1,024. The chart uses the resulting `allocatedMiB` field. Supermail took about 97% less space. It uses the system's WebKit, while Superhuman ships Electron. The apps offer different features. The totals exclude system libraries, mailbox caches and installers.
+
+**Launch timing.** The [runner](../scripts/compare-mac.py) starts the clock just before spawning the executable. The [probe](../scripts/window-probe.m) checks [AppKit's finished-launching signal](https://developer.apple.com/documentation/appkit/nsrunningapplication/isfinishedlaunching) about every 2 ms. This signal can precede the first visible window. Neither app had a signed-in account. The timer says nothing about when an inbox is usable.
+
+Each launch used a fresh temporary home and profile. We discarded one warm-up per app, then alternated which app started first over ten pairs. We left the operating system's file cache in place between launches. The runner uses nearest-rank percentiles, so p50 is the fifth sorted value of ten. With ten samples, p95 and p99 both equal the maximum. The JSON also includes main-process counters taken 1.5 seconds after the signal. Those omit helper processes, so we don't use them to compare total memory or CPU usage.
+
+**Supermail inbox timings.** The same Supermail build ran the [offscreen WebKit test](../ui/smoke.js) five times with 16 fictional conversations. The site shows the range of the five per-run p95 values. Each run timed 40 cursor movements (1 ms), 28 opens or closes (5–6 ms), 24 archives or undos (7–8 ms) and 20 local searches (2–3 ms). Each timer includes layout and excludes network requests and physical display time.
+
+### Repeat the comparison
+
+Use the linked source revision and the two stated versions to match the test. Quit both apps first. The runner opens and closes the test copies repeatedly. Pass a path to an unpacked Superhuman bundle on the same volume as Supermail.
+
+```sh
+test_home="$(mktemp -d)"
+SUPERMAIL_HOME="$test_home" SUPERMAIL_SIGN_IDENTITY=- SUPERMAIL_ACTIVITY_ORIGIN='' ./scripts/package.sh
+rmdir "$test_home"
+python3 scripts/compare-mac.py --superhuman /path/to/Superhuman.app --runs 10 --output mac-results.json
+for run in 1 2 3 4 5; do
+  dist/Supermail.app/Contents/MacOS/Supermail --smoke
+done
+```
+
+The Superhuman Apple Silicon disk image we tested had SHA-256 `c58feea18b5ed78ae4f1ba628f3e94c841d33abd40c50dce2b9a7444f5921a0f`. The vendor may update the download over time.
 
 ## Observations from the installed Mac client
 
@@ -15,7 +51,7 @@ I inspected the application bundle, Electron archive directory, desktop shell be
 
 The desktop shell points to remotely loaded content. Its archive does not establish the schema, sync strategy or performance of Superhuman's hosted mail client. A process snapshot showed nine Superhuman processes including five renderers. Counts depend on open views. Adding their RSS values double-counts shared pages, and system WebKit runs helper processes outside Supermail's executable, so no memory ratio is inferred.
 
-On this Mac, `du -sh` reported **310 MiB** for the Superhuman bundle contents and **8.3 MiB** for the updated locally signed Supermail bundle. These are disk footprints for products with different feature sets. Supermail shares the system WebKit installation. Neither number includes a mailbox cache.
+An earlier `du -sh` check reported 310 MiB for Superhuman and 8.3 MiB for an older Supermail build. The [Mac comparison](#mac-comparison) above uses a fresh build from the published source.
 
 ## Rust implementation
 
@@ -105,4 +141,4 @@ cargo run --locked --release --bin supermail -- --smoke
 
 For the optional browser measurement, use an environment with the Playwright Node package and its Chromium browser. Start the sample server with `cargo run --locked --release --bin supermail -- --serve-demo 4180 100000`. Once it reports readiness, run `node scripts/bench-search.cjs 4180` three times in another terminal. Stop the sample server with Ctrl+C. This script isolates the search portion of the browser run.
 
-The on-disk benchmark creates a private temporary directory and removes it on exit. The performance gate fails if any measured local store operation reaches 100 ms at p95. The native check reports frame times separately because display refresh and foreground state vary. For a fair inter-client comparison, use the same test mailbox, message sizes, cache state, display, starting view and input sequence on both clients. No such matched Superhuman run was performed.
+The on-disk benchmark creates a private temporary directory and removes it on exit. The performance gate fails if any measured local store operation reaches 100 ms at p95. The native check reports frame times separately because display refresh and foreground state vary. A head-to-head inbox test would require the same mailbox, message sizes, cache state, display, starting view and input sequence on both clients.

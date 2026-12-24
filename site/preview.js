@@ -181,6 +181,7 @@ byId('undo').onclick = undo;
 search.oninput = () => { cursor = 0; render(); };
 document.addEventListener('keydown', event => {
   if (event.metaKey || event.ctrlKey || event.altKey || event.isComposing) return;
+  if (event.target.closest('a, #benchmarks')) return;
   const key = event.key.toLowerCase();
   if (key === 'escape') {
     if (!opened) search.value = '';

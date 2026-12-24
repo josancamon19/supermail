@@ -1,6 +1,6 @@
 # Supermail
 
-[Try the sample inbox](https://getsupermail.web.app/) · [MIT license](LICENSE)
+[Try the sample inbox](https://getsupermail.web.app/) · [Compare with Superhuman](https://getsupermail.web.app/#benchmarks) · [MIT license](LICENSE)
 
 A keyboard-first Gmail client for macOS. Rust owns the mailbox, search, MIME, sync, drafts, outbox, and menu bar. A single system WebKit view draws the interface from files built into the executable. Normal mail works without an application server. The optional HTTPS activity service collects events for tracked mail.
 

@@ -8,9 +8,11 @@ button,input { font:inherit; padding:0; color:inherit; background:none; border:n
 button { cursor:pointer }
 :focus-visible { outline:3px solid #4154e7; outline-offset:3px }
 header,footer { text-align:center }
-header { padding:clamp(60px,7vw,110px) 18px clamp(26px,4vw,52px) }
+header { padding:clamp(54px,6vw,94px) 18px clamp(18px,2.5vw,36px) }
 h1 { font-size:clamp(46px,6vw,80px); letter-spacing:-.066em; margin:0; line-height:1.15; font-weight:680; color:#122747 }
 header p { margin:10px 0 0; font-size:clamp(17px,2.3vw,23px); letter-spacing:-.03em; text-wrap:balance }
+.jump { display:inline-flex; align-items:center; gap:7px; padding:10px 4px; font-size:14px; font-weight:580; color:#1c395d }
+.jump span { font-size:17px }
 main { width:min(980px,92%); margin:auto }
 .intro,.tools,.actions,.feedback,.shortcuts,.filters,label,.message { display:flex; align-items:center }
 .intro,.tools,.actions { justify-content:space-between }
@@ -49,6 +51,33 @@ article p { white-space:pre-line; max-width:70ch; line-height:1.6 }
 .shortcuts { border-top:1px solid #e8eaf2; color:#626477; padding:14px 26px; font-size:13px; gap:26px; flex-wrap:wrap }
 .feedback { margin-top:22px; font-size:14px; justify-content:center; gap:12px; text-align:center; color:#384e71 }
 .feedback button { font-weight:600; color:#4543bd }
+#benchmarks { margin:clamp(44px,6vw,80px) auto 16px; text-align:center; scroll-margin-top:36px; font-variant-numeric:tabular-nums }
+#benchmarks:focus { outline:none }
+#benchmarks h2 { margin:0; color:#122747; font-size:clamp(27px,4vw,40px); line-height:1.16; letter-spacing:-.05em; font-weight:660; text-wrap:balance }
+#benchmarks p { color:#475d79; margin:12px 0 0; text-wrap:pretty }
+.machine { font-size:15px }
+.charts { margin:28px 0 20px; display:grid; grid-template-columns:1fr 1fr; text-align:left; border-radius:18px; background:white; box-shadow:0 10px 32px #15386f0a,0 0 0 1px #18396b14 }
+.metric { margin:30px 0; padding:0 clamp(22px,3vw,40px) }
+.metric + .metric { border-left:1px solid #e0e7f1 }
+.metric h3 { margin:0; font-size:19px; font-weight:640; letter-spacing:-.03em }
+.series { margin-top:18px; display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:7px; font-size:15px; font-weight:540 }
+.series strong { font-size:19px; line-height:1.2; font-weight:650; letter-spacing:-.035em }
+.series svg { grid-column:1/-1; width:100%; height:10px; border-radius:3px; background:#f0f2f8; fill:#8496af }
+.series:first-of-type { color:#433cd3 }
+.series:first-of-type svg { fill:#5652d9 }
+#benchmarks .metric p { font-size:14px; line-height:1.55; margin-top:20px }
+.methods { font-size:14px; line-height:1.8 }
+.methods a { text-decoration:underline; text-underline-offset:3px; font-weight:550; color:#433dc5; white-space:nowrap }
+#benchmarks details { text-align:left; border-block:1px solid #ccdaeb; margin:28px auto 0; font-size:14px }
+#benchmarks summary { display:flex; justify-content:space-between; align-items:center; list-style:none; cursor:pointer; padding:20px 4px; font-size:16px; font-weight:600; letter-spacing:-.02em }
+#benchmarks summary::-webkit-details-marker { display:none }
+#benchmarks summary:focus-visible { outline-offset:-3px; border-radius:6px }
+#benchmarks summary::after { content:"+"; font-size:23px; line-height:1; font-weight:440 }
+#benchmarks details[open] summary::after { content:"−" }
+#benchmarks details p { margin:8px 4px 0; max-width:80ch }
+.timings { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:20px 4px 24px }
+.timings dt { color:#405673 }
+.timings dd { margin:4px 0 0; font-size:23px; font-weight:620; letter-spacing:-.04em }
 footer { padding:26px 14px; line-height:2; font-size:13px; color:#445c78 }
 footer span { margin:0 6px }
 footer a { text-decoration:underline; white-space:nowrap }
@@ -57,7 +86,7 @@ footer a { text-decoration:underline; white-space:nowrap }
 }
 @media (max-width:660px) {
   body { background-size:100% 240px,750px auto; background-position:center top,right -32px top -52px }
-  header { padding-top:84px; padding-bottom:36px }
+  header { padding-top:84px; padding-bottom:18px }
   .tools { flex-direction:column; align-items:stretch; padding:16px }
   label { width:100% }
   label kbd,.shortcuts { display:none }
@@ -71,4 +100,9 @@ footer a { text-decoration:underline; white-space:nowrap }
   .time { grid-column:2; grid-row:1 }
   .message.unread::before { left:8px; top:18px }
   article { padding:20px }
+  .charts { grid-template-columns:1fr; padding:0 20px; margin-top:22px; border-radius:14px }
+  .metric { margin:0; padding:22px 0 }
+  .metric + .metric { border-left:0; border-top:1px solid #e0e7f1 }
+  .machine { font-size:14px }
+  .timings { grid-template-columns:1fr 1fr }
 }
