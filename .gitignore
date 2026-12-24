@@ -1,2 +1,16 @@
+/target/
+/dist/
+/node_modules/
+.DS_Store
+*.db*
+*.sqlite*
+*.env
+.env*
+credentials*.json
+client_secret*.json
+client.json
+account.json
+activity*.json
+activity-deploy-error.log
 /.firebase/
 /firebase-debug*.log

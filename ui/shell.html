@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-{{nonce}}'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Supermail</title>
+<link rel="icon" href="data:,">
+<style>{{style}}</style>
+</head>
+<body>
+<nav id="mail-tabs" aria-label="Mail tabs" hidden>
+  <div role="tablist" aria-label="Open tabs"></div>
+  <button id="new-tab" class="icon-button" title="New tab (⌘T)" aria-label="New tab" aria-keyshortcuts="Meta+T"></button>
+</nav>
+<div class="mail-panel">
+<section id="welcome" hidden><div><h1>Supermail</h1><p>Sign in to open your inbox on this Mac.</p><button class="primary" data-act="connect">Connect Gmail</button></div></section>
+<div id="app">
+  <button type="button" id="shade" data-act="hide-nav" aria-label="Close sidebar"></button>
+  <aside id="sidebar" aria-label="Mailbox navigation"></aside>
+  <main>
+    <section id="list-pane" aria-labelledby="folder-title">
+      <header class="mail-header">
+        <div class="mail-top">
+          <span class="small-nav"></span>
+          <h1 id="folder-title">Inbox</h1>
+          <div class="search-shell" role="search">
+            <span class="search-symbol"></span>
+            <input id="search" type="search" aria-label="Search mail" placeholder="Search mail" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <kbd>/</kbd>
+            <button type="button" data-act="clear-search" class="icon-button clear" aria-label="Clear search" hidden></button>
+          </div>
+          <div id="tools" class="tools"></div>
+        </div>
+        <div id="tabs" class="bar"></div>
+      </header>
+      <section id="calendar" aria-label="Google events" tabindex="0" hidden></section>
+      <div id="list" tabindex="0" role="listbox" aria-multiselectable="true" aria-label="Conversations"></div>
+      <button id="mobile-compose" type="button" data-act="compose" aria-label="Compose"></button>
+    </section>
+    <section id="reader" tabindex="-1" aria-label="Conversation" hidden></section>
+    <section id="writer" aria-label="Compose" hidden></section>
+    <footer id="keys" aria-label="Keyboard actions"></footer>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="announcer" class="sr" aria-live="polite"></div>
+</div>
+<script nonce="{{nonce}}">
+(() => {
+'use strict';
+{{shared}}
+function createMailbox(tab) {
+{{script}}
+if (tab.initial) {
+{{smoke}}
+}
+}
+newMailTab();
+})();
+</script>
+</body>
+</html>

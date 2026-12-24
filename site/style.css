@@ -49,7 +49,7 @@ article p { white-space:pre-line; max-width:70ch; line-height:1.6 }
 .shortcuts { border-top:1px solid #e8eaf2; color:#626477; padding:14px 26px; font-size:13px; gap:26px; flex-wrap:wrap }
 .feedback { margin-top:22px; font-size:14px; justify-content:center; gap:12px; text-align:center; color:#384e71 }
 .feedback button { font-weight:600; color:#4543bd }
-footer { padding:26px 18px; font-size:13px; color:#445c78 }
+footer { padding:26px 14px; line-height:2; font-size:13px; color:#445c78 }
 footer span { margin:0 6px }
 footer a { text-decoration:underline; white-space:nowrap }
 @media (max-width:850px) {
