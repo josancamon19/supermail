@@ -1,0 +1,8 @@
+{
+  "projects": { "default": "rusty-apps" },
+  "targets": {
+    "rusty-apps": {
+      "hosting": { "supermail": ["getsupermail"] }
+    }
+  }
+}

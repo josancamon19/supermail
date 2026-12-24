@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Try Supermail, a keyboard-first Gmail client for Mac, in a sample inbox. Search, read and archive messages with keyboard shortcuts.">
+  <title>Supermail for Mac · Interactive preview</title>
+  <link rel="icon" href="/plane.svg">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/preview.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Supermail</h1>
+    <p>A keyboard-first Gmail client for Mac.</p>
+  </header>
+  <main>
+    <div class="intro"><span>Try the sample inbox</span><button id="reset">Reset demo</button></div>
+    <section aria-label="Sample mailbox" class="mailbox">
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Folders">
+          <button type="button" aria-pressed="true" id="inbox">Inbox <span id="count"></span></button>
+          <button type="button" aria-pressed="false" id="archive">Archive</button>
+        </div>
+        <label>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="search" type="search" aria-label="Search sample mail" placeholder="Search mail" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+      <div id="list" aria-label="Messages"></div>
+      <article id="reader" hidden>
+        <div class="actions"><button id="back">← Back</button><button id="move">Archive</button></div>
+        <h2 tabindex="-1"></h2>
+        <strong id="sender"></strong>
+        <p id="body"></p>
+      </article>
+      <noscript>Enable JavaScript to try the sample inbox.</noscript>
+      <div class="shortcuts">
+        <span><kbd>J</kbd> <kbd>K</kbd> Move</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>E</kbd> Archive</span>
+        <span><kbd>Z</kbd> Undo</span>
+        <span><kbd>Esc</kbd> Back</span>
+      </div>
+    </section>
+    <div class="feedback" role="status"><span id="status">Fictional messages only. Changes stay in this tab.</span><button id="undo" hidden>Undo</button></div>
+  </main>
+  <footer>Desktop app for macOS 13 or later <span>·</span> <a href="/assets/Inter-LICENSE.txt">Inter license</a></footer>
+</body>
+</html>

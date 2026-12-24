@@ -1,0 +1,74 @@
+@font-face { font-family:Inter; font-weight:100 900; font-display:swap; src:url(/assets/inter-latin.woff2) format("woff2") }
+:root { font:16px/1.5 Inter,-apple-system,sans-serif; color:#172c4e; background:#eff7ff }
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; background:linear-gradient(to bottom,transparent 70%,#eff7ff 96%) center top/100% 39vw no-repeat,url(/assets/sky.webp) center top/100% auto no-repeat }
+a { color:inherit; text-decoration:none }
+a:hover,button:hover { text-decoration:underline; text-underline-offset:3px }
+button,input { font:inherit; padding:0; color:inherit; background:none; border:none }
+button { cursor:pointer }
+:focus-visible { outline:3px solid #4154e7; outline-offset:3px }
+header,footer { text-align:center }
+header { padding:clamp(60px,7vw,110px) 18px clamp(26px,4vw,52px) }
+h1 { font-size:clamp(46px,6vw,80px); letter-spacing:-.066em; margin:0; line-height:1.15; font-weight:680; color:#122747 }
+header p { margin:10px 0 0; font-size:clamp(17px,2.3vw,23px); letter-spacing:-.03em; text-wrap:balance }
+main { width:min(980px,92%); margin:auto }
+.intro,.tools,.actions,.feedback,.shortcuts,.filters,label,.message { display:flex; align-items:center }
+.intro,.tools,.actions { justify-content:space-between }
+.intro { font-size:15px; font-weight:620; padding:0 6px 12px }
+.intro button { font-size:14px; font-weight:520 }
+.mailbox { border-radius:18px; background:white; color:#21222c; box-shadow:0 24px 70px #15386f20,0 3px 7px #15386f0d,0 0 0 1px #18396b12; overflow:hidden; font-size:14px }
+.tools { padding:18px 28px; box-shadow:inset 0 -1px #e8eaf2; gap:14px }
+.filters { gap:22px }
+.filters button { font-weight:550; color:#626477; padding:6px 2px }
+.filters button[aria-pressed="true"] { color:#433cd3; box-shadow:0 2px currentColor }
+#count { margin-left:5px; font-size:12px }
+label { gap:10px; padding:7px 10px; background:#f5f5f8; border-radius:8px; stroke:#626679; fill:none; stroke-width:1.7; min-width:0; width:270px }
+label:focus-within { outline:2px solid #5055ce }
+input { flex:1; font-size:14px; min-width:0 }
+input:focus-visible { outline:none }
+input::placeholder { color:#686d7b }
+kbd { font:inherit; font-size:12px; border:1px solid #d8dae4; border-radius:4px; padding:1px 5px }
+#list,article { min-height:372px; padding:12px 18px }
+.message { position:relative; width:100%; padding:12px 10px 12px 28px; gap:14px; border-bottom:1px solid #eff0f5; text-align:left; line-height:1.4 }
+.message:last-child,.message.selected { border-color:transparent }
+.message.selected { background:#f0f1fc; border-radius:6px; box-shadow:inset 3px 0 #5955db }
+.message:hover { text-decoration:none; background:#f4f6fc }
+.message.unread::before { content:""; position:absolute; height:7px; width:7px; background:#5955db; border-radius:50%; left:10px }
+.message span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.name { width:20%; min-width:110px }
+.subject { flex:1 }
+.message small { font-size:13px; color:#666b7c; font-weight:400 }
+.unread .name,.unread .subject { font-weight:630 }
+.time { color:#666b7c; font-size:12px }
+.empty { text-align:center; padding:105px 12px; color:#63667b }
+article { padding:22px 34px; font-size:15px }
+.actions { color:#423cbe; font-size:14px; font-weight:550 }
+h2 { font-size:23px; margin:24px 0 16px; letter-spacing:-.03em }
+h2:focus { outline:none }
+article p { white-space:pre-line; max-width:70ch; line-height:1.6 }
+.shortcuts { border-top:1px solid #e8eaf2; color:#626477; padding:14px 26px; font-size:13px; gap:26px; flex-wrap:wrap }
+.feedback { margin-top:22px; font-size:14px; justify-content:center; gap:12px; text-align:center; color:#384e71 }
+.feedback button { font-weight:600; color:#4543bd }
+footer { padding:26px 18px; font-size:13px; color:#445c78 }
+footer span { margin:0 6px }
+footer a { text-decoration:underline; white-space:nowrap }
+@media (max-width:850px) {
+  body { background-size:100% 390px,1000px 385px; background-position:center top,82% top }
+}
+@media (max-width:660px) {
+  body { background-size:100% 240px,750px auto; background-position:center top,right -32px top -52px }
+  header { padding-top:84px; padding-bottom:36px }
+  .tools { flex-direction:column; align-items:stretch; padding:16px }
+  label { width:100% }
+  label kbd,.shortcuts { display:none }
+  input { font-size:16px }
+  .mailbox { border-radius:14px }
+  #list { padding:10px }
+  .message { display:grid; grid-template-columns:1fr auto; gap:3px 8px; padding:12px 10px 12px 22px }
+  .name { min-width:0; width:auto }
+  .message small { display:none }
+  .subject { grid-column:1/3; color:#525769; font-weight:400!important }
+  .time { grid-column:2; grid-row:1 }
+  .message.unread::before { left:8px; top:18px }
+  article { padding:20px }
+}
